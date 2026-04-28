@@ -1,0 +1,13 @@
+Age,Gender,Department,JobRole,Education,MonthlyIncome,OverTime,JobSatisfaction,PerformanceRating,MaritalStatus,DistanceFromHome,PercentSalaryHike,TotalExperience,BusinessTravel,Attrition,RiskLevel
+39,Female,Sales,Sales Executive,Marketing,4000,Yes,2,2,Married,10,20,1,Travel_Frequently,No,Low Risk
+25,Male,Medical,Laboratory Technician,Medical,1500,Yes,2,1,Single,5,12,0,Travel_Frequently,Yes,High Risk
+30,Female,Research & Development,Research Scientist,Technical Degree,2000,No,3,1,Married,8,20,1,Travel_Rarely,No,Low Risk
+27,Male,Sales,Sales Executive,Marketing,2500,Yes,2,2,Single,7,15,1,Travel_Frequently,Yes,Medium Risk
+27,Male,Sales,Sales Executive,Marketing,2500,Yes,2,2,Single,7,15,1,Travel_Frequently,Yes,Medium Risk
+28,Female,Research & Development,Research Scientist,Technical Degree,3000,No,2,1,Married,5,30,1,Travel_Rarely,No,Low Risk
+24,Male,Medical,Laboratory Technician,Medical,1500,Yes,2,2,Single,7,10,0,Travel_Rarely,Yes,High Risk
+35,Male,Sales,Sales Executive,sales,2000,Yes,2,1,Married,10,15,2,Travel_Frequently,Yes,Medium Risk
+36,Female,Medical,Healthcare Representative,Life Sciences,2500,No,1,1,Married,4,20,1,Travel_Rarely,No,Low Risk
+39,Female,Research & Development,Human Resources,Life Sciences,2500,No,2,2,Married,8,30,2,Travel_Rarely,No,Low Risk
+23,Male,Sales,Sales Executive,sales,1800,Yes,2,4,Single,10,10,0,Travel_Frequently,Yes,High Risk
+40,Female,Medical,Healthcare Representative,Medical,3500,No,2,1,Married,7,20,2,Travel_Frequently,No,Low Risk

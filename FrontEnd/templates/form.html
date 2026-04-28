@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* 🌌 Background */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("{{ url_for('static', filename='cover.jpg') }}") no-repeat center/cover;
+        }
+
+        /* 🔵 Sidebar */
+        .sidebar {
+            width: 200px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(12px);
+
+            padding: 25px 15px;
+            color: #fff;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 12px;
+            margin-bottom: 10px;
+
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #00d4ff, #007bff);
+        }
+
+        /* 🔵 Main Content */
+        .main-content {
+            margin-left: 200px;
+            padding: 40px;
+        }
+
+        /* ✨ Glass Card */
+        .glass-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 18px;
+            color: white;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+        }
+
+        label {
+          font-size: 13px;
+          margin-bottom: 2px;
+        }
+
+        .form-control {
+            height: 34px;
+            border-radius: 8px;
+            font-size: 14px;
+            padding: 5px 10px;
+        }
+
+        .btn-submit {
+            margin-top: 20px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .progress {
+            height: 25px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* 📱 Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 10;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔵 Sidebar -->
+<div class="sidebar">
+    <h3 class="logo">👩‍💼 HR Panel</h3>
+
+    <a href="{{ url_for('home') }}" class="nav-link active">🏠 Home</a>
+    <a href="{{ url_for('form') }}" class="nav-link">➕ Add Employee</a>
+    <a href="{{ url_for('dashboard') }}" class="nav-link">📊 Dashboard</a>
+</div>
+
+<!-- 🔵 Main Content -->
+<div class="main-content">
+
+    <div class="row g-2">
+
+        <!-- 🧾 FORM (Wider) -->
+        <div class="col-lg-7"> 
+            <div class="glass-card">
+
+                <h4 class="mb-3">➕ Employee Details</h4>
+
+                <form method="POST">
+                    <div class="row g-2">  <!-- Reduced spacing -->
+
+                        <div class="col-md-6">
+                            <label>Department</label>
+                            <input type="text" name="Department" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Job Role</label>
+                            <input type="text" name="JobRole" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Monthly Income</label>
+                            <input type="number" name="MonthlyIncome" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Distance From Home</label>
+                            <input type="number" name="DistanceFromHome" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Total Experience</label>
+                            <input type="number" name="TotalExperience" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Salary Hike%</label>
+                            <input type="number" name="PercentSalaryHike" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Business Travel</label>
+                            <input type="text" name="BusinessTravel" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Over Time</label>
+                            <input list="OTOptions" name="OverTime" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Job Satisfaction</label>
+                            <input type="number" name="JobSatisfaction" min="1" max="4" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Performance Rating</label>
+                            <input type="number" name="PerformanceRating" min="1" max="4" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Education</label>
+                            <input list="EduOptions" name="Education" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Age</label>
+                            <input type="number" name="Age" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Gender</label>
+                            <input type="text" name="Gender" class="form-control form-sm" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>Marital Status</label>
+                            <input list="MSOptions" name="MaritalStatus" class="form-control form-sm" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-submit">
+                        Predict Attrition
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+
+
+        <!-- 📊 RESULT (Smaller) -->
+        <div class="col-lg-5"> 
+            <div class="glass-card text-center">
+
+                <h5>📊 Attrition Risk</h5>
+
+                {% if prediction %}
+                    <h6 class="mt-2">{{ prediction }}</h6>
+                    <p>Risk: {{ risk_value }}%</p>
+
+                    <div class="progress">
+                        <div class="progress-bar
+                            {% if prediction == 'High Risk' %}bg-danger
+                            {% elif prediction == 'Medium Risk' %}bg-warning
+                            {% else %}bg-success{% endif %}"
+                            style="width: {{ risk_value }}%">
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="mt-2">No prediction</p>
+                {% endif %}
+
+            </div>
+        </div>
+
+        
+    </div>
+
+</div>
+</body>
+</html>
